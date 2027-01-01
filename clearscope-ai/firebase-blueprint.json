@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User display name shown inside the workspace."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified account email address (PII, owner-only)."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 500,
+          "description": "Optional HTTPS avatar URL from the identity provider."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SecurityPreferences": {
+      "title": "SecurityPreferences",
+      "description": "Workspace appearance and security guard settings for an owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light", "high-contrast"],
+          "description": "Active visual theme mode."
+        },
+        "scanSpeed": {
+          "type": "string",
+          "enum": ["fast", "cinematic"],
+          "description": "Scanning animation pacing."
+        },
+        "autoRedactPii": {
+          "type": "boolean",
+          "description": "Automatically redact detected emails, phones, cards, and keys before analysis."
+        },
+        "strictInjectionGuard": {
+          "type": "boolean",
+          "description": "Block or flag prompt-injection and HTML script payloads."
+        },
+        "idleLockMinutes": {
+          "type": "number",
+          "description": "Inactivity auto-lock timeout in minutes (0 disables auto-lock)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last preference update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "theme",
+        "scanSpeed",
+        "autoRedactPii",
+        "strictInjectionGuard",
+        "idleLockMinutes",
+        "updatedAt"
+      ]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Private requirement analysis project belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Stable project identifier matching the document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Human-readable project title."
+        },
+        "createdAtDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "description": "Display date string (YYYY-MM-DD)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["In Review", "Conflicts Found", "Ready for Build", "Draft"],
+          "description": "Workflow readiness status."
+        },
+        "overview": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Executive summary of the project brief."
+        },
+        "sourceRequest": {
+          "type": "string",
+          "maxLength": 25000,
+          "description": "Original or redacted client request text."
+        },
+        "deliverables": {
+          "type": "array",
+          "description": "Bounded list of deliverable strings (max 40)."
+        },
+        "constraints": {
+          "type": "array",
+          "description": "Bounded list of constraint strings (max 40)."
+        },
+        "deadlines": {
+          "type": "array",
+          "description": "Bounded list of deadline strings (max 40)."
+        },
+        "responsibilities": {
+          "type": "array",
+          "description": "Bounded list of responsibility strings (max 40)."
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "description": "Bounded list of acceptance criteria strings (max 40)."
+        },
+        "requirements": {
+          "type": "array",
+          "description": "Bounded list of requirement card maps (max 100)."
+        },
+        "conflicts": {
+          "type": "array",
+          "description": "Bounded list of conflict pair maps (max 40)."
+        },
+        "versions": {
+          "type": "array",
+          "description": "Bounded list of version history snapshot maps (max 30)."
+        },
+        "questions": {
+          "type": "array",
+          "description": "Bounded list of clarification question maps (max 60)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last save."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "createdAtDate",
+        "status",
+        "overview",
+        "sourceRequest",
+        "deliverables",
+        "constraints",
+        "deadlines",
+        "responsibilities",
+        "acceptanceCriteria",
+        "requirements",
+        "conflicts",
+        "versions",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SecurityLog": {
+      "title": "SecurityLog",
+      "description": "Append-only security audit event recorded for the account owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Audit log event ID matching the document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "sign_in",
+            "sign_out",
+            "cloud_sync",
+            "project_saved",
+            "project_deleted",
+            "pii_redacted",
+            "injection_blocked",
+            "export_downloaded",
+            "settings_updated",
+            "data_cleared"
+          ],
+          "description": "Categorized security or account event type."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Plain-language summary of what occurred."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "protected"],
+          "description": "Severity level displayed in the security timeline."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server event timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "eventType", "summary", "severity", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile containing verified email and avatar metadata."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/SecurityPreferences" },
+      "description": "Owner-isolated security and workspace preference document (settings)."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "Owner-isolated ClearScope AI requirement analysis projects."
+    },
+    "/users/{userId}/securityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SecurityLog" },
+      "description": "Append-only private security audit activity log for the owner."
+    }
+  }
+}
